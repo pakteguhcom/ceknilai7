@@ -1,4 +1,61 @@
 <!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Sweeper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Quiz Sweeper</h1>
+      <div class="header-actions">
+        <button id="restart-btn" class="btn btn-secondary" aria-label="Mulai ulang">↻ Main Lagi</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="game-info" class="game-info" aria-live="polite">
+        <div class="info-item">
+          💣 Ranjiu tersisa: <span id="mines-left">0</span>
+        </div>
+        <div class="info-item">
+          ❤️ Nyawa: <span id="lives-left">0</span>
+        </div>
+      </section>
+
+      <section class="board-wrapper">
+        <div id="game-board" class="game-board" role="grid" aria-label="Papan permainan"></div>
+      </section>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-overlay" class="overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-labelledby="question-text" aria-modal="true">
+        <button id="close-quiz" class="modal-close" aria-label="Tutup">✕</button>
+        <h3 id="question-text" class="question-text">Pertanyaan akan muncul di sini</h3>
+        <div id="answer-options" class="answer-options" role="group" aria-label="Pilihan jawaban"></div>
+        <button id="submit-answer" class="btn btn-primary" disabled>Kirim Jawaban</button>
+      </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-overlay" class="overlay" aria-hidden="true">
+      <div class="modal end-modal" role="dialog" aria-modal="true">
+        <h2 id="end-title">Game Selesai</h2>
+        <p id="end-message">Pesan akhir</p>
+        <button id="play-again" class="btn btn-primary">Main Lagi</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+<!DOCTYPE html>
 <html lang="id" style="margin:0; padding:0; height:100%;">
 <head>
   <meta charset="UTF-8">
